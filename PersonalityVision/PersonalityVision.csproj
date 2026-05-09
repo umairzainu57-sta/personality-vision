@@ -122,6 +122,8 @@
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Images\city.jpg" />
+    <Content Include="Images\flowers.jpg" />
+    <Content Include="Images\mountain.jpg" />
     <Content Include="Images\nature.jpg" />
     <Content Include="Images\ocean.jpg" />
     <Content Include="Images\space.jpg" />

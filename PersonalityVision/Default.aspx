@@ -7,11 +7,12 @@
     <title>Personality Vision</title>
 
     <style>
+
         body {
             margin: 0;
             padding: 0;
             font-family: 'Segoe UI';
-            background: linear-gradient(to right, #ffdde1, #c1d3fe);
+            background: linear-gradient(to right, #f9d5ec, #dbe9ff);
         }
 
         .container {
@@ -19,68 +20,75 @@
             margin: auto;
             text-align: center;
             padding-top: 30px;
+            padding-bottom: 50px;
         }
 
         h1 {
-            color: #333;
-            font-size: 45px;
+            color: #4a148c;
+            font-size: 48px;
             margin-bottom: 10px;
         }
 
         .subtitle {
-            font-size: 20px;
+            font-size: 22px;
             color: #555;
             margin-bottom: 40px;
         }
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 30px;
-            max-width: 850px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1100px;
             margin: auto;
         }
 
         .card {
             background: white;
-            padding: 15px;
+            padding: 12px;
             border-radius: 25px;
-            box-shadow: 0px 6px 20px rgba(0,0,0,0.2);
-            transition: 0.3s;
-        }
-
-        .card:hover {
-            transform: scale(1.03);
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.15);
         }
 
         .imgBtn {
             width: 100%;
-            height: 260px;
+            height: 230px;
             border-radius: 20px;
             object-fit: cover;
             cursor: pointer;
         }
 
         .resultBox {
-            margin-top: 40px;
+            margin-top: 45px;
             background: white;
-            padding: 25px;
-            border-radius: 20px;
-            width: 70%;
+            padding: 30px;
+            border-radius: 25px;
+            width: 75%;
             margin-left: auto;
             margin-right: auto;
-            box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+            box-shadow: 0px 6px 18px rgba(0,0,0,0.2);
+            border-left: 8px solid #ba68c8;
         }
 
-        .resultText {
+        .resultTitle {
             font-size: 28px;
             color: #6a1b9a;
+            margin-bottom: 15px;
             font-weight: bold;
         }
 
+        .resultText {
+            font-size: 24px;
+            color: #444;
+            font-weight: 600;
+        }
+
     </style>
+
 </head>
+
 <body>
+
     <form id="form1" runat="server">
 
         <div class="container">
@@ -88,7 +96,7 @@
             <h1>✨ Personality Vision ✨</h1>
 
             <div class="subtitle">
-                Click the first image that attracts you most
+                Select the image that attracts you first and discover your personality
             </div>
 
             <div class="grid">
@@ -121,14 +129,32 @@
                         OnClick="imgSpace_Click" />
                 </div>
 
+                <div class="card">
+                    <asp:ImageButton ID="imgMountain" runat="server"
+                        CssClass="imgBtn"
+                        ImageUrl="~/Images/mountain.jpg"
+                        OnClick="imgMountain_Click" />
+                </div>
+
+                <div class="card">
+                    <asp:ImageButton ID="imgFlowers" runat="server"
+                        CssClass="imgBtn"
+                        ImageUrl="~/Images/flowers.jpg"
+                        OnClick="imgFlowers_Click" />
+                </div>
+
             </div>
 
             <div class="resultBox">
 
+                <div class="resultTitle">
+                    Your Personality Result
+                </div>
+
                 <asp:Label ID="lblResult"
                     runat="server"
                     CssClass="resultText"
-                    Text="Your personality result will appear here!">
+                    Text="Click on an image to reveal your personality!">
                 </asp:Label>
 
             </div>
@@ -136,5 +162,6 @@
         </div>
 
     </form>
+
 </body>
 </html>
